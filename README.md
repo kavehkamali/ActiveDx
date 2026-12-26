@@ -4,7 +4,18 @@
 
 [Project page](https://kavehkamali.github.io/ActiveDx/) · [Try the tests in your browser](https://kavehkamali.github.io/PlayAnyWorld/play/?world=2) (Playground, then Break) · Built on [PlayAnyWorld](https://github.com/kavehkamali/PlayAnyWorld)
 
-<!--RESULT-->
+## Result so far
+
+Four possible causes, 20 hidden cases in each set, every way judges the same failures. Guessing would be right in 25%.
+
+| How the cause was found | Set 1, strong faults | Set 2, small faults |
+|---|---|---|
+| Own tests, chosen by Astra | 19 of 20 | 13 of 20 |
+| Own tests, drawn by lot | 17 of 20 | 12 of 20 |
+| Only trying the grasp again | 11 of 20 | 7 of 20 |
+| Only the recording of the failure | 17 of 20 | 4 of 20 |
+
+When faults are small, testing its own body helps the robot; when they are strong, the recording is nearly as good. That Astra chooses the tests better than a draw by lot is **not** shown: by the rule we wrote down while the first cases were running (70% right and 20 points ahead of the next way) the idea does not hold in either set. A third set with only two tests allowed is running.
 
 ## What is here
 
