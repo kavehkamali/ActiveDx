@@ -49,4 +49,6 @@ A small pilot in simulation, one robot, four possible causes, faults put in by u
 
 ## Credits
 
-Robot model: Unitree G1-D and Dex3-1, Unitree Robotics, BSD-3-Clause; not affiliated. Kitchen in the pictures: NVIDIA PhysicalAI Kitchen assets, CC BY 4.0, modified; textures by Poly Haven, CC0. No licence has been chosen for this project's own files yet.
+Robot model: Unitree G1-D and Dex3-1, Unitree Robotics, BSD-3-Clause; not affiliated. Kitchen in the pictures: NVIDIA PhysicalAI Kitchen assets, CC BY 4.0, modified; textures by Poly Haven, CC0.
+
+This project's own code, text and results are under the [MIT licence](LICENSE): use them for anything, also commercially, if you keep the copyright notice. The parts named above keep their own licences.
