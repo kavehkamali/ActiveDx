@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ActiveDx: active self-diagnosis for general-purpose robot agents</title>
+<meta name="description" content="A grasp fails. Did the robot see wrong, grip wrong, or was it just unlucky? ActiveDx lets a robot run small tests on its own body to find out.">
+<meta property="og:title" content="ActiveDx"><meta property="og:description" content="A robot that tests its own body to find out why a grasp failed."><meta property="og:image" content="https://kavehkamali.github.io/ActiveDx/tip_bent.jpg"><meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="page.css"><link rel="stylesheet" href="dx.css"></head><body>
+<header class="top"><a class="brand" href="#"><img src="icon.svg" alt="">ActiveDx</a><nav><a href="#tests">The tests</a><a href="#results">Results</a><a href="https://github.com/kavehkamali/ActiveDx">Data</a><a class="go" href="https://kavehkamali.github.io/PlayAnyWorld/play/?world=2">Try it</a></nav></header>
+<main>
+<section class="first"><h1>The grasp failed. Why?</h1><p class="lead">ActiveDx stands for active self-diagnosis for general-purpose robot agents. After a failure the robot does not just try again. It runs small tests on its own body, chosen by a large language model, until it knows whether it saw wrong, gripped wrong, or was simply unlucky.</p></section>
+
+<section class="pair"><figure><img src="tip_ok.jpg" width="800" height="600" alt="A robot finger in front of the head camera. The pink cross lies on the fingertip."><figcaption><b>Healthy.</b> The motors say the fingertip is at the pink cross, and the camera agrees.</figcaption></figure><figure><img src="tip_bent.jpg" width="800" height="600" alt="The same finger. The pink cross lies well to the right of the fingertip."><figcaption><b>Camera turned by 6 degrees.</b> The same hand in the same place, but the camera sees it beside the cross. Everything the robot sees is off by that much.</figcaption></figure></section>
+
+<section><h2>Many causes, one symptom</h2><p>An empty hand looks the same whatever the reason. The right repair does not. A weak finger motor needs the other hand, slippery fingertips need a firmer or deeper grip, a turned camera needs a new calibration, and a passing accident needs nothing at all.</p></section>
+
+<section id="tests"><h2>What the robot can try on itself</h2><div class="wrap"><table>
+<tr><th>Test</th><th>What happens</th><th>What it tells apart</th></tr>
+<tr><td>Flex a finger</td><td>One finger closes quickly in free air while its motor is recorded</td><td>Weak motors. A healthy finger is there in 0.08 s; one with 6% of its strength never arrives</td></tr>
+<tr><td>Look at a fingertip</td><td>The hand goes in front of the camera; a cross marks where the motors say the fingertip is</td><td>A turned camera</td></tr>
+<tr><td>Grip and loosen</td><td>The robot lifts a thing and loosens its grip until it falls</td><td>Slippery fingertips, from the force at which the thing is lost</td></tr>
+<tr><td>Swing an arm</td><td>The empty arm moves fast to one side and back</td><td>Arm motors that lag</td></tr>
+<tr><td>Try again</td><td>The same grasp once more</td><td>A passing accident</td></tr></table></div>
+<p>GPT-6.3 Astra picks the tests, at most six, and ends with a verdict. It sees camera pictures and motor readings only. The motors' torque readings come from their current, as on a real robot, so a worn motor still reports a normal value. The hidden fault is set in the simulated world and never reaches the robot or Astra.</p></section>
+
+<section id="results"><h2>Pilot results</h2><!--VERDICT-->
+<h3>Set 1: strong faults</h3><p>5 to 8% of the finger strength left, or 6 to 12% of the friction, or a camera turned by 5 to 8 degrees.</p>{{pilot}}
+<h3>Set 2: small faults</h3><p>10 to 16% of the strength, 14 to 25% of the friction, or 3 to 4.5 degrees. Some grasps still work.</p>{{pilot2}}
+<p class="fine">Every row judges the same failures. Guessing would be right in 25% of the cases. Robot time is simulated time spent on finding the cause. The recording holds the head camera pictures before and after the grasp and the readings of the finger, lift and hand motions.</p></section>
+
+<section><h2>What this does not show</h2><ul class="plain"><li>It is a small pilot in simulation, with one robot, one room and one language model. No real robot was used.</li><li>Only four causes were possible, and Astra was told which. A real robot can fail in many more ways, and in several at once.</li><li>The faults were put in by us. They are simple models of wear, dirt and a knock, not recordings of real ones.</li><li>We measured whether the cause was found, not yet whether the robot then finishes its chore more often.</li></ul></section>
+
+<section><h2>Close work</h2><p><a href="https://arxiv.org/abs/2610.15814">ReTrace</a> traces a failure back to an earlier decision and learns by repeating the task. ActiveDx asks a different question, whether the body itself has changed, and answers it with tests that are not part of the task. The robot and the worlds come from <a href="https://kavehkamali.github.io/PlayAnyWorld/">PlayAnyWorld</a>.</p></section>
+
+<section class="credits"><h2>Credits</h2><p>Robot model: Unitree G1-D and Dex3-1, Unitree Robotics, BSD-3-Clause. Not affiliated with Unitree or OpenAI. Kitchen in the pictures: NVIDIA PhysicalAI Kitchen assets, CC BY 4.0, modified; textures by Poly Haven, CC0. Physics: MuJoCo.</p></section>
+</main></body></html>
